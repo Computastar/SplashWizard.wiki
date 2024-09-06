@@ -16,36 +16,36 @@ Step 1: Download and Customize SplashWizard files, place them all in the same fo
 Step 2: Integrate with Intune Device Migration V7
 Next, I integrated the customized SplashWizard script into the Intune Device Migration V7 tool. This involved modifying the existing PowerShell scripts to include calls to the SplashWizard functions.
 
-# Example integration in a migration script
-. $localPath\common.ps1
+        # Example integration in a migration script
+        . $localPath\common.ps1
+        
+        Start-SplashWizard -NoCursor -TopMost
+        Update-SplashWizard -HeaderText "Device Migration" -BodyText "initialising migration"
+        
+        if (!(IsAdministrator))
+        {
+            Update-SplashWizard -HeaderText "Device Migration" -BodyText "Needs to be run as Administrator"
+            exitScript -exitCode 1 -functionName "IsAdministrator"
+        }
+        
+        # Set Intune install tag
+        New-Item -ItemType File -Path "$($localPath)\install.tag" -Force -Verbose
+        
+        # Check context
+        $context = whoami
+        log "Running as $($context)"
 
-Start-SplashWizard -NoCursor -TopMost
-Update-SplashWizard -HeaderText "Device Migration" -BodyText "initialising migration"
-
-if (!(IsAdministrator))
-{
-    Update-SplashWizard -HeaderText "Device Migration" -BodyText "Needs to be run as Administrator"
-    exitScript -exitCode 1 -functionName "IsAdministrator"
-}
-
-# Set Intune install tag
-New-Item -ItemType File -Path "$($localPath)\install.tag" -Force -Verbose
-
-# Check context
-$context = whoami
-log "Running as $($context)"
-
-Update-SplashWizard -HeaderText "Device Migration" -BodyText "Authenticating..."
+        Update-SplashWizard -HeaderText "Device Migration" -BodyText "Authenticating..."
 
 Step 3: Run the calling script, in this case startmigration.ps1 and enjoy the show.
 
 
 
 
-Benefits
+## Benefits
 By incorporating the SplashWizard script, the Intune Device Migration V7 tool now provides a more user-friendly and informative interface. Users can see real-time updates on the migration process, which helps in reducing uncertainty and improving overall satisfaction. Additionally the Topmost parameter stops those pesky users messing with the process.
 
-Conclusion
+## Conclusion
 The integration of the SplashWizard script into the Intune Device Migration V7 tool demonstrates how leveraging existing tools and scripts can enhance the functionality and user experience of custom solutions. This project highlights the importance of user feedback and real-time updates in complex processes like device migration.
 
 I will post my customised version of [Intune Device Migration V7](https://github.com/stevecapacity/Intune-Device-Migration-V7/releases) shortly just completing some further testing. SplashWizard will be also make future appearance's in some upcoming projects I'm working on which I'll also share later.
