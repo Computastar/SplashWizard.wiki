@@ -6,9 +6,11 @@ In this project, I drew inspiration from the excellent [Start-SplashScreen](http
 Why SplashWizard?
 The SplashWizard script provides a customizable splash screen that displays real-time updates on the progress of PowerShell scripts. At this point you may be asking yourself why I didn't just use Florian's script, and you'd be right to ask that, but for me, I needed to use it with Steve's Device Migration script. SplashWizard is designed to be called from with scripts, whereas Florian's script is designed to call existing scripts or snippets. I didn't want to mess too much with Steve's code so decided to create a method that can be called from within scripts.  This feature significantly improves user experience by offering:
 
-Simplicity: Can be called from within the a script, still allowing execution of the code, whilst update an informative UI.
-Security: This is provided by locking user input whilst the screen is displayed.
-Customisation: Because this isn't a complied executable, you modify the windows layout to your specific needs. Word of warning XAML can be a tricky customer so be careful with syntax, but there numerous example on the interwebs of creating XAML forms.
+**Simplicity:** Can be called from within the a script, still allowing execution of the code, whilst update an informative UI.  
+
+**Security:** This is provided by locking user input whilst the screen is displayed.  
+
+**Customisation:** Because this isn't a complied executable, you modify the windows layout to your specific needs. Word of warning XAML can be a tricky customer so be careful with syntax, but there numerous example on the interwebs of creating XAML forms.  
 
 
 ## Implementation
