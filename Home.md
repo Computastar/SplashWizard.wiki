@@ -15,6 +15,7 @@ The SplashWizard script provides a customizable splash screen that displays real
 
 ## Implementation
 Step 1: Download and Customize SplashWizard files, place them all in the same folder.  
+
 Step 2: Integrate with Intune Device Migration V7
 Next, I integrated the customized SplashWizard script into the Intune Device Migration V7 tool. This involved modifying the existing PowerShell scripts to include calls to the SplashWizard functions.
 
